@@ -1,0 +1,998 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>网暴刚开始是网曝_网络暴力的早期形态与演变_网络传播伦理观察</title>
+<meta name="description" content="网络暴力早期常以网曝形式出现，本页梳理从网曝到网暴的传播演变、典型阶段、识别信号与应对路径，提供清朗网络空间建设参考。">
+<meta name="keywords" content="网暴刚开始是网曝,网曝,网络暴力,网络传播,清朗网络,言论边界">
+<meta name="author" content="澄明网络观察">
+<meta property="og:title" content="网暴刚开始是网曝_网络暴力的早期形态与演变">
+<meta property="og:description" content="解析网暴起点为何常表现为网曝，提供传播链条拆解、识别清单与理性回应建议。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://example.com/wangbao-wangpu">
+<style>
+:root{
+  --brand:#2c5fd6;
+  --brand-deep:#173a8a;
+  --brand-soft:#e8eefc;
+  --accent:#e0613a;
+  --accent-soft:#fdeee8;
+  --ink:#131a2b;
+  --ink-2:#41506b;
+  --line:#d8e0ee;
+  --bg:#f6f8fd;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 28px rgba(23,58,138,.10);
+  --shadow-hover:0 16px 40px rgba(23,58,138,.18);
+  --max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.8;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-deep);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+::selection{background:var(--brand);color:#fff}
+.wrap{width:min(100% - 2.4rem,var(--max));margin-inline:auto}
+
+/* ---------- header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;padding:.75rem 0;justify-content:space-between}
+.logo{
+  font-size:1.12rem;font-weight:800;letter-spacing:.02em;color:var(--brand-deep);
+  display:flex;align-items:center;gap:.55rem;text-decoration:none;
+}
+.logo:hover{text-decoration:none}
+.logo-mark{
+  width:32px;height:32px;border-radius:10px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--brand),#5b8bf0 55%,var(--accent));
+  position:relative;
+}
+.logo-mark::after{
+  content:"";position:absolute;inset:8px;border:2px solid rgba(255,255,255,.85);
+  border-radius:50%;border-right-color:transparent;
+}
+.nav-toggle{
+  display:none;background:none;border:1px solid var(--line);border-radius:10px;
+  padding:.45rem .7rem;font-size:1.05rem;color:var(--brand-deep);cursor:pointer;line-height:1;
+}
+.nav-toggle:hover{background:var(--brand-soft)}
+.main-nav ul{display:flex;gap:.2rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.main-nav a{
+  display:block;padding:.5rem .78rem;border-radius:10px;color:var(--ink-2);
+  font-size:.95rem;font-weight:600;text-decoration:none;transition:.22s;
+}
+.main-nav a:hover{background:var(--brand-soft);color:var(--brand-deep)}
+.main-nav a[aria-current="page"]{background:var(--brand);color:#fff}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(150deg,#eef3ff 0%,#f7f9ff 45%,#fff3ee 100%);
+  border-bottom:1px solid var(--line);
+}
+.hero::before{
+  content:"";position:absolute;width:44vw;height:44vw;right:-12vw;top:-14vw;
+  background:radial-gradient(circle,rgba(44,95,214,.16) 0%,rgba(44,95,214,0) 68%);
+  pointer-events:none;
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.05fr .95fr;gap:2.4rem;align-items:center;
+  padding:3.2rem 0 3.4rem;position:relative;
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.45rem;font-size:.82rem;font-weight:700;
+  letter-spacing:.08em;color:var(--brand-deep);background:#fff;border:1px solid var(--line);
+  padding:.32rem .78rem;border-radius:999px;box-shadow:var(--shadow);
+}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+h1{
+  font-size:clamp(1.75rem,4.1vw,2.7rem);line-height:1.32;margin:1rem 0 .8rem;
+  letter-spacing:-.01em;color:var(--brand-deep);
+}
+h1 em{font-style:normal;color:var(--accent)}
+.hero-lead{font-size:1.03rem;color:var(--ink-2);max-width:34em;margin:0 0 1.5rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-bottom:1.6rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;padding:.72rem 1.3rem;border-radius:12px;
+  font-weight:700;font-size:.95rem;border:1px solid transparent;cursor:pointer;transition:.22s;
+  text-decoration:none;
+}
+.btn:hover{text-decoration:none;transform:translateY(-2px)}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(44,95,214,.32)}
+.btn-primary:hover{background:var(--brand-deep);box-shadow:0 12px 26px rgba(23,58,138,.34)}
+.btn-ghost{background:#fff;color:var(--brand-deep);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--brand);background:var(--brand-soft)}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.6rem;padding-top:1.2rem;border-top:1px dashed var(--line)}
+.hero-stats div{min-width:6.5rem}
+.hero-stats b{display:block;font-size:1.45rem;color:var(--brand);line-height:1.2}
+.hero-stats span{font-size:.82rem;color:var(--ink-2)}
+.hero-figure{position:relative}
+.hero-figure img{
+  border-radius:22px;box-shadow:0 24px 56px rgba(23,58,138,.20);
+  border:1px solid rgba(255,255,255,.9);
+}
+.hero-caption{
+  position:absolute;right:14px;bottom:14px;background:rgba(255,255,255,.95);
+  border:1px solid var(--line);border-radius:12px;padding:.55rem .85rem;font-size:.78rem;
+  color:var(--ink-2);box-shadow:var(--shadow);max-width:19rem;
+}
+
+/* ---------- sections ---------- */
+section{padding:3.2rem 0}
+.section-head{max-width:44rem;margin-bottom:1.8rem}
+.section-kicker{font-size:.82rem;font-weight:800;letter-spacing:.12em;color:var(--accent);text-transform:uppercase}
+h2{font-size:clamp(1.35rem,2.6vw,1.85rem);line-height:1.4;margin:.5rem 0 .7rem;color:var(--brand-deep)}
+h3{font-size:1.08rem;margin:0 0 .5rem;color:var(--brand-deep)}
+p{margin:0 0 1rem;color:var(--ink-2)}
+.section-sub{color:var(--ink-2);font-size:.98rem}
+
+/* ---------- chain cards ---------- */
+.chain-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem}
+.chain-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.25rem;position:relative;transition:.25s;box-shadow:0 4px 14px rgba(23,58,138,.05);
+}
+.chain-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);border-color:#c2d1f4}
+.chain-card .step{
+  display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;
+  border-radius:10px;background:var(--brand-soft);color:var(--brand-deep);font-weight:800;
+  font-size:.95rem;margin-bottom:.7rem;
+}
+.chain-card:nth-child(2) .step{background:#e6f1ff;color:#1f5bc4}
+.chain-card:nth-child(3) .step{background:#fdeee8;color:#b84a24}
+.chain-card:nth-child(4) .step{background:#ecf8ef;color:#1f7a45}
+.chain-card p{font-size:.92rem;margin-bottom:0}
+
+/* ---------- filter + articles ---------- */
+.filter-bar{
+  display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;margin-bottom:1.6rem;
+}
+.tag-btn{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:999px;
+  padding:.42rem .95rem;font-size:.86rem;font-weight:600;cursor:pointer;transition:.2s;
+}
+.tag-btn:hover{border-color:var(--brand);color:var(--brand-deep)}
+.tag-btn.is-active{background:var(--brand);border-color:var(--brand);color:#fff}
+.search-box{display:flex;gap:.5rem;flex:1 1 240px;min-width:220px;margin-left:auto}
+.search-box input{
+  flex:1;border:1px solid var(--line);border-radius:999px;padding:.5rem 1rem;font-size:.9rem;
+  font-family:inherit;background:#fff;color:var(--ink);
+}
+.search-box input::placeholder{color:#93a0b8}
+.search-result-note{font-size:.85rem;color:var(--ink-2);margin:-.8rem 0 1.2rem;min-height:1.4em}
+
+.article-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;transition:.28s;box-shadow:0 4px 16px rgba(23,58,138,.06);
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow-hover);border-color:#c2d1f4}
+.card-thumb{position:relative;aspect-ratio:16/10;overflow:hidden;background:#e9eefc}
+.card-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .card-thumb img{transform:scale(1.05)}
+.card-badge{
+  position:absolute;left:12px;top:12px;background:rgba(23,58,138,.88);color:#fff;
+  font-size:.74rem;font-weight:700;padding:.24rem .62rem;border-radius:8px;letter-spacing:.03em;
+}
+.card-body{padding:1.15rem;display:flex;flex-direction:column;gap:.6rem;flex:1}
+.card-body p{font-size:.92rem;margin:0}
+.card-meta{display:flex;align-items:center;gap:.6rem;font-size:.8rem;color:#7b88a1;flex-wrap:wrap}
+.card-actions{display:flex;align-items:center;gap:.55rem;margin-top:auto;padding-top:.85rem;border-top:1px solid var(--line)}
+.icon-btn{
+  border:1px solid var(--line);background:#fff;border-radius:10px;padding:.38rem .7rem;
+  font-size:.82rem;color:var(--ink-2);cursor:pointer;display:inline-flex;align-items:center;gap:.32rem;
+  font-family:inherit;transition:.2s;font-weight:600;
+}
+.icon-btn:hover{border-color:var(--brand);color:var(--brand-deep);background:var(--brand-soft)}
+.icon-btn.is-liked{background:#fdeee8;border-color:#f0b9a3;color:#b84a24}
+.icon-btn.is-saved{background:#e8eefc;border-color:#b3c6f2;color:var(--brand-deep)}
+.card-actions .spacer{flex:1}
+
+/* ---------- list / timeline ---------- */
+.timeline{list-style:none;margin:0;padding:0;position:relative}
+.timeline::before{
+  content:"";position:absolute;left:14px;top:6px;bottom:6px;width:2px;
+  background:linear-gradient(var(--brand),#c7d6f8,var(--accent));
+}
+.timeline li{position:relative;padding:0 0 1.5rem 2.7rem}
+.timeline li::before{
+  content:"";position:absolute;left:8px;top:.55rem;width:14px;height:14px;border-radius:50%;
+  background:#fff;border:3px solid var(--brand);box-shadow:0 0 0 3px #e8eefc;
+}
+.timeline li:nth-child(even)::before{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.timeline h3{margin-bottom:.3rem}
+.timeline .when{font-size:.8rem;font-weight:700;color:var(--accent);letter-spacing:.04em}
+.timeline p{font-size:.94rem;margin-bottom:0}
+
+/* ---------- two column ---------- */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+.split img{border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--line)}
+.check-list{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.7rem}
+.check-list li{
+  position:relative;padding:.7rem .9rem .7rem 2.5rem;background:#fff;border:1px solid var(--line);
+  border-radius:12px;font-size:.94rem;color:var(--ink-2);
+}
+.check-list li::before{
+  content:"✓";position:absolute;left:.85rem;top:.68rem;color:#1f7a45;font-weight:800;font-size:.95rem;
+}
+
+/* ---------- FAQ ---------- */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:.8rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;font-family:inherit;font-size:.98rem;
+  font-weight:700;color:var(--brand-deep);padding:1rem 1.1rem;cursor:pointer;display:flex;
+  justify-content:space-between;align-items:center;gap:1rem;line-height:1.6;
+}
+.faq-q:hover{background:var(--brand-soft)}
+.faq-q .chev{transition:transform .25s;color:var(--accent);font-size:1.1rem;flex:0 0 auto}
+.faq-item.is-open .faq-q .chev{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .32s ease;padding:0 1.1rem}
+.faq-item.is-open .faq-a{max-height:26rem;padding-bottom:1.05rem}
+.faq-a p{font-size:.93rem;margin:0}
+
+/* ---------- CTA band ---------- */
+.cta-band{
+  background:linear-gradient(135deg,var(--brand-deep),#2c5fd6 60%,#4b7ce8);
+  color:#fff;border-radius:24px;padding:2.4rem;position:relative;overflow:hidden;
+}
+.cta-band::after{
+  content:"";position:absolute;width:26rem;height:26rem;right:-8rem;bottom:-12rem;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.18),rgba(255,255,255,0) 70%);
+}
+.cta-band h2{color:#fff;margin-top:0}
+.cta-band p{color:#dbe6ff;max-width:38em}
+.cta-band .btn-ghost{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.4)}
+.cta-band .btn-ghost:hover{background:rgba(255,255,255,.24)}
+.cta-actions{display:flex;flex-wrap:wrap;gap:.7rem;position:relative;z-index:2}
+
+/* ---------- footer ---------- */
+.site-footer{background:#131a2b;color:#c3cde3;padding:2.6rem 0 1.4rem;margin-top:1rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:1.8rem}
+.site-footer h3{color:#fff;font-size:.98rem;margin-bottom:.7rem}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.42rem}
+.site-footer a{color:#c3cde3;font-size:.9rem}
+.site-footer a:hover{color:#fff}
+.footer-about p{font-size:.9rem;color:#9dabc7}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1.1rem;
+  display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;font-size:.82rem;color:#8b99b6;
+}
+.footer-brandline{color:#fff;font-weight:800}
+
+/* ---------- toast & modal ---------- */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1.4rem);opacity:0;pointer-events:none;
+  background:#131a2b;color:#fff;padding:.7rem 1.2rem;border-radius:12px;font-size:.88rem;z-index:200;
+  transition:.3s;box-shadow:0 14px 32px rgba(0,0,0,.3);
+}
+.toast.is-show{opacity:1;transform:translate(-50%,0)}
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(19,26,43,.55);display:none;align-items:center;
+  justify-content:center;padding:1.2rem;z-index:210;
+}
+.modal-backdrop.is-open{display:flex}
+.modal{
+  background:#fff;border-radius:18px;max-width:34rem;width:100%;padding:1.6rem;box-shadow:0 24px 60px rgba(0,0,0,.35);
+  max-height:86vh;overflow:auto;
+}
+.modal h3{margin-top:0}
+.modal-close{
+  float:right;border:0;background:var(--brand-soft);color:var(--brand-deep);width:32px;height:32px;
+  border-radius:50%;cursor:pointer;font-size:1rem;font-weight:700;line-height:1;
+}
+.modal form{display:grid;gap:.75rem;margin-top:.6rem}
+.modal label{font-size:.86rem;font-weight:700;color:var(--ink-2)}
+.modal input,.modal textarea,.modal select{
+  width:100%;border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;font-family:inherit;
+  font-size:.92rem;color:var(--ink);background:#fbfcff;
+}
+.modal textarea{min-height:6rem;resize:vertical}
+
+.back-to-top{
+  position:fixed;right:1.2rem;bottom:1.4rem;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;cursor:pointer;font-size:1.1rem;z-index:150;
+  box-shadow:0 10px 24px rgba(44,95,214,.4);opacity:0;pointer-events:none;transition:.3s;
+}
+.back-to-top.is-show{opacity:1;pointer-events:auto}
+.back-to-top:hover{background:var(--brand-deep)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem;padding:2.4rem 0 2.6rem}
+  .hero-figure img{border-radius:18px}
+  .chain-grid{grid-template-columns:repeat(2,1fr)}
+  .article-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .split{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  body{font-size:15px}
+  .nav-toggle{display:block}
+  .main-nav{
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:var(--shadow);display:none;padding:.6rem 1.2rem 1rem;
+  }
+  .main-nav.is-open{display:block}
+  .main-nav ul{flex-direction:column;gap:.15rem}
+  .main-nav a{padding:.7rem .8rem}
+  .header-inner{position:relative}
+  section{padding:2.4rem 0}
+  .chain-grid{grid-template-columns:1fr}
+  .article-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr;gap:1.4rem}
+  .hero-stats{gap:1.1rem}
+  .hero-caption{position:static;margin-top:.8rem;max-width:none}
+  .cta-band{padding:1.6rem;border-radius:18px}
+  .search-box{margin-left:0;flex-basis:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="网暴刚开始是网曝 首页">
+      <span class="logo-mark" aria-hidden="true"></span>
+      <span>网暴刚开始是网曝</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="展开导航菜单">☰</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#chain" aria-current="page">传播链条</a></li>
+        <li><a href="#cases" >观察样本</a></li>
+        <li><a href="#timeline">阶段演变</a></li>
+        <li><a href="#identify">识别信号</a></li>
+        <li><a href="#faq">常见问答</a></li>
+        <li><a href="#join">参与共建</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><span class="dot" aria-hidden="true"></span>网络传播伦理观察 · 2026 年度专题</span>
+        <h1 id="hero-title">网暴刚开始是网曝：<em>从一次曝光到一场围猎</em></h1>
+        <p class="hero-lead">在大量公共讨论中，攻击往往并非一开始就冠以“网暴”之名，而是披着“网曝”的外衣登场。一句“我只是曝光事实”，常常成为失控的起点。本页拆解网曝与网暴之间的传播链条，帮助读者在舆论升温的最初几个小时辨清边界。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#chain">查看传播链条 ↓</a>
+          <button class="btn btn-ghost" type="button" data-share>分享本页</button>
+        </div>
+        <div class="hero-stats">
+          <div><b>72</b><span>小时高危窗口</span></div>
+          <div><b>4</b><span>传播递进阶段</span></div>
+          <div><b>9</b><span>条识别信号</span></div>
+          <div><b>2026.12</b><span>内容更新</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=70" alt="手机屏幕上密集弹出的社交媒体评论与转发提醒，呈现网曝向网暴扩散的传播场景" width="1000" height="640" loading="eager" decoding="async">
+        <figcaption class="hero-caption">从“网曝”到“网暴”，往往只隔着一次未经核实的转发。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- CHAIN -->
+  <section id="chain" aria-labelledby="chain-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-kicker">Chain Analysis</div>
+        <h2 id="chain-title">网暴刚开始是网曝：四个递进阶段</h2>
+        <p class="section-sub">“网曝”本意是公开曝光，但当曝光缺少核实、去标识化处理与最小必要原则，它就迅速转为“网暴”的燃料。下面四个阶段几乎出现在每一起典型事件中，节拍通常以小时计。</p>
+      </div>
+      <div class="chain-grid">
+        <article class="chain-card">
+          <span class="step">01</span>
+          <h3>情绪化曝光</h3>
+          <p>以截图、聊天记录、定位信息为素材，配上一句“请评评理”。此时发布者多以求助或揭发自居，信息未经交叉验证，当事人姓名、单位、照片已被直接公开。</p>
+        </article>
+        <article class="chain-card">
+          <span class="step">02</span>
+          <h3>立场化聚合</h3>
+          <p>同温层账号接力转发，评论区由“围观”转为“站队”。语言从描述事实滑向道德审判，“人肉搜索”“扒皮”等词汇开始高频出现，网曝的边界被悄悄推开。</p>
+        </article>
+        <article class="chain-card">
+          <span class="step">03</span>
+          <h3>多平台扩散</h3>
+          <p>内容被二次剪辑、去上下文再加工，跨平台搬运时原帖的限定条件被抹掉。此时即便原始信息有误，纠错也追不上传播速度，网暴的规模已初步形成。</p>
+        </article>
+        <article class="chain-card">
+          <span class="step">04</span>
+          <h3>线下外溢</h3>
+          <p>工作单位电话被公开拨打、住址被标注、家人被牵连。舆论压力从屏幕溢向现实生活，骚扰电话、恶意订货、围堵门店等行为让网曝彻底质变为网暴。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SAMPLES -->
+  <section id="cases" aria-labelledby="cases-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-kicker">Observation Samples</div>
+        <h2 id="cases-title">观察样本：网曝如何被误读为“正义”</h2>
+        <p class="section-sub">下列样本均围绕“网曝—网暴”过渡期的典型心理与话术展开，可按主题筛选或直接检索关键词。样本描述侧重机制分析，不指向任何具体个人。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="样本筛选与搜索">
+        <button class="tag-btn is-active" type="button" data-tag="all">全部</button>
+        <button class="tag-btn" type="button" data-tag="维权">维权型</button>
+        <button class="tag-btn" type="button" data-tag="消费">消费纠纷</button>
+        <button class="tag-btn" type="button" data-tag="职场">职场吐槽</button>
+        <button class="tag-btn" type="button" data-tag="情感">情感纠纷</button>
+        <div class="search-box">
+          <input type="search" id="sampleSearch" placeholder="搜索样本关键词，如“截图”“人肉”" aria-label="搜索样本">
+          <button class="btn btn-ghost" type="button" id="resetSearch">重置</button>
+        </div>
+      </div>
+      <p class="search-result-note" id="resultNote" aria-live="polite"></p>
+
+      <div class="article-grid" id="articleGrid">
+
+        <article class="card" data-tag="维权" data-text="维权型 截图 求助 未经核实 商家 退款 网曝 消费者">
+          <div class="card-thumb">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=70" alt="多名用户在社交平台讨论一张未核实的消费纠纷截图，体现网曝初期的群体围观状态" width="800" height="500" loading="lazy" decoding="async">
+            <span class="card-badge">维权型</span>
+          </div>
+          <div class="card-body">
+            <h3>“求助式曝光”如何失控</h3>
+            <p>发布者原本只想追回一笔退款，却在帖子中放入对方完整聊天头像与门店地址。三天内，评论从“建议起诉”转为“去店里闹一闹”。当求助与曝光的信息量失衡，网曝就成为网暴的第一级台阶。</p>
+            <div class="card-meta"><span>阅读 8 分钟</span><span>·</span><span>2026-11-18</span></div>
+            <div class="card-actions">
+              <button class="icon-btn" type="button" data-like data-count="126">♥ <span>126</span></button>
+              <button class="icon-btn" type="button" data-save>☆ 收藏</button>
+              <span class="spacer"></span>
+              <button class="icon-btn" type="button" data-copy>复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="消费" data-text="消费 点评 差评 一张图 摆拍 剪辑 二次传播 网曝 网暴">
+          <div class="card-thumb">
+            <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=70" alt="餐饮店内顾客用手机拍摄餐品并准备发布差评，展示消费纠纷经二次剪辑后扩散的起点" width="800" height="500" loading="lazy" decoding="async">
+            <span class="card-badge">消费纠纷</span>
+          </div>
+          <div class="card-body">
+            <h3>差评与“挂人”的临界线</h3>
+            <p>评价质量是消费者权利，公开工作人员姓名、工牌与身体特征却已越界。很多消费类网曝帖在标题中加“大家看看这是人话吗”，用反问替代举证，转发链条随之启动，网暴往往在第二波搬运后成形。</p>
+            <div class="card-meta"><span>阅读 6 分钟</span><span>·</span><span>2026-11-05</span></div>
+            <div class="card-actions">
+              <button class="icon-btn" type="button" data-like data-count="98">♥ <span>98</span></button>
+              <button class="icon-btn" type="button" data-save>☆ 收藏</button>
+              <span class="spacer"></span>
+              <button class="icon-btn" type="button" data-copy>复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="职场" data-text="职场 吐槽 群聊 截图 匿名 同事 公司 网曝 网暴">
+          <div class="card-thumb">
+            <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=800&q=70" alt="办公场景中同事围看手机里的群聊截图，示意职场吐槽被外传形成网曝的过程" width="800" height="500" loading="lazy" decoding="async">
+            <span class="card-badge">职场吐槽</span>
+          </div>
+          <div class="card-body">
+            <h3>内部群聊外传的代价</h3>
+            <p>同事把内部群里的抱怨截图外传，配文“这家公司太离谱”。原意是吐槽流程，结果公司名称、部门、工位照片一并流出，评论区开始点名。职场网曝极具传染性，因为每个人都掌握一部分可公开的“内部信息”。</p>
+            <div class="card-meta"><span>阅读 7 分钟</span><span>·</span><span>2026-10-22</span></div>
+            <div class="card-actions">
+              <button class="icon-btn" type="button" data-like data-count="154">♥ <span>154</span></button>
+              <button class="icon-btn" type="button" data-save>☆ 收藏</button>
+              <span class="spacer"></span>
+              <button class="icon-btn" type="button" data-copy>复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="情感" data-text="情感 分手 聊天记录 隐私 人肉 围观 网曝 网暴">
+          <div class="card-thumb">
+            <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=70" alt="昏暗室内两人手机屏幕显示长段聊天记录，暗示情感纠纷中的隐私截图外传" width="800" height="500" loading="lazy" decoding="async">
+            <span class="card-badge">情感纠纷</span>
+          </div>
+          <div class="card-body">
+            <h3>私密对话被公开之后</h3>
+            <p>情感类网曝往往携带大量私密内容，情绪浓度高、事实碎片化。围观者依据单方叙述完成“判案”，随后搜索对方社交账号。需要强调的是，即便情感上占理，公开隐私内容仍可能构成侵权。</p>
+            <div class="card-meta"><span>阅读 5 分钟</span><span>·</span><span>2026-10-09</span></div>
+            <div class="card-actions">
+              <button class="icon-btn" type="button" data-like data-count="87">♥ <span>87</span></button>
+              <button class="icon-btn" type="button" data-save>☆ 收藏</button>
+              <span class="spacer"></span>
+              <button class="icon-btn" type="button" data-copy>复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="维权" data-text="维权 视频 剪辑 断章 取义 监控 网曝 网暴 反转">
+          <div class="card-thumb">
+            <img src="https://images.unsplash.com/photo-1494959764136-6be9eb3c261e?auto=format&fit=crop&w=800&q=70" alt="短视频剪辑界面显示被截取的监控画面片段，呈现断章取义引发网曝的风险" width="800" height="500" loading="lazy" decoding="async">
+            <span class="card-badge">维权型</span>
+          </div>
+          <div class="card-body">
+            <h3>断章视频与舆论反转</h3>
+            <p>三十秒监控片段足以点燃舆论，完整版却可能讲述相反的故事。网曝者常省略时间轴与前后语境，待反转出现时，早先的恶评已难以撤回。对抗此类网暴，完整证据链与平台申诉同样重要。</p>
+            <div class="card-meta"><span>阅读 8 分钟</span><span>·</span><span>2026-09-27</span></div>
+            <div class="card-actions">
+              <button class="icon-btn" type="button" data-like data-count="203">♥ <span>203</span></button>
+              <button class="icon-btn" type="button" data-save>☆ 收藏</button>
+              <span class="spacer"></span>
+              <button class="icon-btn" type="button" data-copy>复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="消费" data-text="消费 门店 定位 打卡 围观 电话 骚扰 网曝 网暴">
+          <div class="card-thumb">
+            <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=70" alt="临街店铺门口出现围观人群与举起的手机，示意线上网曝向线下外溢的骚扰" width="800" height="500" loading="lazy" decoding="async">
+            <span class="card-badge">消费纠纷</span>
+          </div>
+          <div class="card-body">
+            <h3>定位打卡式围观</h3>
+            <p>公开门店定位后，部分用户以“打卡”名义前往拍摄，形成线下围观。店员的个人信息被问询、骚扰电话密集拨入，经营秩序受损。此时网曝已不再是言论问题，而是现实层面的网暴行为。</p>
+            <div class="card-meta"><span>阅读 6 分钟</span><span>·</span><span>2026-09-14</span></div>
+            <div class="card-actions">
+              <button class="icon-btn" type="button" data-like data-count="112">♥ <span>112</span></button>
+              <button class="icon-btn" type="button" data-save>☆ 收藏</button>
+              <span class="spacer"></span>
+              <button class="icon-btn" type="button" data-copy>复制链接</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section id="timeline" aria-labelledby="timeline-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-kicker">Stage Evolution</div>
+        <h2 id="timeline-title">一次网曝事件的时间线：从发布到降温</h2>
+        <p class="section-sub">多数事件遵循相似节律。理解时间线，有助于在最初几小时做出更克制的选择，也能为被网曝者提供可操作的处置顺序。</p>
+      </div>
+      <ol class="timeline">
+        <li>
+          <span class="when">T+0 小时</span>
+          <h3>首发帖出现</h3>
+          <p>原始内容发布，通常包含截图、视频或长文本。此时的阅读量有限，评论区以质疑和求证为主，这是纠正信息成本最低的窗口期。</p>
+        </li>
+        <li>
+          <span class="when">T+2 小时</span>
+          <h3>大账号转发</h3>
+          <p>内容被概括成一句话标题，限定条件被删去。转发同时出现“求扩散”，曝光从个人表达转为群体行动，网曝的速度开始超过核实的速度。</p>
+        </li>
+        <li>
+          <span class="when">T+8 小时</span>
+          <h3>身份信息放大</h3>
+          <p>姓名、单位、联系方式被拼接成“信息包”反复传播。平台开始出现批量评论模板，语言攻击性显著上升，此时已构成典型网暴。</p>
+        </li>
+        <li>
+          <span class="when">T+24 小时</span>
+          <h3>平台处置与澄清</h3>
+          <p>平台对涉事内容限流或下架，当事方发布声明。若澄清证据完整，舆论可能回调；若缺乏证据，讨论会陷入更长时间的拉锯。</p>
+        </li>
+        <li>
+          <span class="when">T+72 小时</span>
+          <h3>余波与二次传播</h3>
+          <p>话题热度下降，但搬运号仍在二次加工旧素材。对被网曝者而言，删帖与取证需并行，及时保存证据比公开对骂更能保护自己。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- IDENTIFY -->
+  <section id="identify" aria-labelledby="identify-title">
+    <div class="wrap split">
+      <div>
+        <div class="section-kicker">Signal Checklist</div>
+        <h2 id="identify-title">九条识别信号：这已经不是普通的“曝光”</h2>
+        <p>判断一条内容是否正从网曝滑向网暴，可以看它是否具备下列特征。命中三条以上，就应谨慎对待转发，不以“只是吃瓜”为自己开脱。</p>
+        <p>需要提醒的是，网暴刚开始是网曝，并不意味着所有曝光都有问题。正当的监督性曝光应当保留核心事实、隐去无关隐私、留出回应通道。越过这三条的曝光，才真正危险。</p>
+        <ul class="check-list">
+          <li>公开与事件无关的姓名、住址、证件、健康等隐私信息</li>
+          <li>使用“人肉”“扒皮”“曝光全家”等动员性措辞</li>
+          <li>只提供单方证据，拒绝补充时间与来源说明</li>
+          <li>号召他人“去评论区”“去打电话”施加压力</li>
+          <li>把当事人的外貌、口音、身份标签作为攻击点</li>
+          <li>转发时删除“尚未核实”“个人观点”等限定语</li>
+          <li>出现批量统一话术与模板化评论</li>
+          <li>对提出不同意见者同样进行攻击</li>
+          <li>已经影响到当事人的工作、家庭与现实生活</li>
+        </ul>
+      </div>
+      <figure>
+        <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=900&q=70" alt="读者手持笔在纸上记录网络曝光内容的核查要点，呼应九条识别信号的判断清单" width="900" height="600" loading="lazy" decoding="async">
+      </figure>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-kicker">FAQ</div>
+        <h2 id="faq-title">关于网曝与网暴的常见问答</h2>
+        <p class="section-sub">点击问题展开回答，内容覆盖法律边界、平台责任、个体应对与传播伦理。</p>
+      </div>
+      <div id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>网曝和网暴到底有什么区别？</span>
+            <span class="chev" aria-hidden="true">▾</span>
+          </button>
+          <div class="faq-a"><p>网曝强调信息公开与传播，本身是中性动作；网暴则指以侮辱、诽谤、骚扰、威胁等方式实施的持续性侵害。现实中的转折点，往往在于信息是否必要、是否核实、是否伴随鼓动他人攻击。网暴刚开始是网曝，说的就是这段边界被忽视的初始期。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>只是转发，也算参与网暴吗？</span>
+            <span class="chev" aria-hidden="true">▾</span>
+          </button>
+          <div class="faq-a"><p>转发会放大既有内容的可见度，尤其在内容包含隐私或侮辱性表述时。是否承担责任需要结合主观认知与客观后果判断，但“我只是转发”不能自动免责。更稳妥的做法是先核实来源，避免附带隐私内容，并保留原帖中的限定语境。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>被网曝后第一时间应该做什么？</span>
+            <span class="chev" aria-hidden="true">▾</span>
+          </button>
+          <div class="faq-a"><p>先固定证据，包括链接、时间、账号、浏览与互动数据；再联系平台投诉通道申请处理；随后用一份结构清晰、附证据的声明回应核心争议，不必逐一反击恶评。若遭遇电话骚扰或线下滋扰，应及时报警并保留记录。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>平台在传播链条中承担什么责任？</span>
+            <span class="chev" aria-hidden="true">▾</span>
+          </button>
+          <div class="faq-a"><p>平台需建立便捷的举报与申诉机制，对隐私泄露、批量攻击、诱导骚扰等内容快速处置，同时在话题标签审核、聚合推荐与反转信息展示上作出改进。有效的产品设计，能把网曝拦在变成网暴之前。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>如何写一条不越界的监督性曝光？</span>
+            <span class="chev" aria-hidden="true">▾</span>
+          </button>
+          <div class="faq-a"><p>遵循四步：只保留与争议直接相关的事实；对无关身份信息打码；说明证据来源与时间顺序；主动留出被曝光方的回应渠道。做到这四点，曝光才可能停留在监督，而不是演变为网暴。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="join" aria-labelledby="join-title">
+    <div class="wrap">
+      <div class="cta-band">
+        <h2 id="join-title">让每一条曝光都经得起核实</h2>
+        <p>“网暴刚开始是网曝”不是一句危言，而是对每个转发者的提醒。我们欢迎你提交身边的观察样本、撰写事件复盘，或参与社区守则的共同讨论。理性的舆论环境，需要一次次的克制来累积。</p>
+        <div class="cta-actions">
+          <button class="btn btn-primary" type="button" id="openSubmit" style="background:#fff;color:var(--brand-deep)">我要投稿观察样本</button>
+          <button class="btn btn-ghost" type="button" data-share>分享给朋友</button>
+          <a class="btn btn-ghost" href="#faq">阅读常见问答</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <h3 class="footer-brandline">网暴刚开始是网曝</h3>
+        <p>一个聚焦网络传播伦理与公共讨论质量的观察站点，持续追踪曝光行为如何越过边界、演化为网络暴力，并提供可操作的识别与应对方法。</p>
+      </div>
+      <div>
+        <h3>内容导航</h3>
+        <ul>
+          <li><a href="#chain">传播链条</a></li>
+          <li><a href="#cases">观察样本</a></li>
+          <li><a href="#timeline">阶段演变</a></li>
+          <li><a href="#identify">识别信号</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>读者服务</h3>
+        <ul>
+          <li><a href="#faq">常见问答</a></li>
+          <li><a href="#join">投稿入口</a></li>
+          <li><a href="#top">返回顶部</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>关于本页</h3>
+        <p style="font-size:.9rem;color:#9dabc7">内容围绕网曝、网络暴力与清朗网络空间建设展开，样本与数据为专题整理用途，不指向任何具体个人或机构。</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 网暴刚开始是网曝 · 网络传播伦理观察</span>
+      <span>理性围观 · 核实先行 · 拒绝对号入座</span>
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backTop" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-backdrop" id="submitModal" role="dialog" aria-modal="true" aria-labelledby="submitTitle">
+  <div class="modal">
+    <button class="modal-close" type="button" id="closeSubmit" aria-label="关闭投稿窗口">×</button>
+    <h3 id="submitTitle">投稿观察样本</h3>
+    <p style="font-size:.9rem">请勿填写他人隐私信息。提交内容将用于传播机制分析专题。</p>
+    <form id="submitForm">
+      <div>
+        <label for="subName">您的昵称</label>
+        <input id="subName" name="name" type="text" placeholder="例如：青石观察" required>
+      </div>
+      <div>
+        <label for="subType">样本类别</label>
+        <select id="subType" name="type">
+          <option>维权型</option>
+          <option>消费纠纷</option>
+          <option>职场吐槽</option>
+          <option>情感纠纷</option>
+        </select>
+      </div>
+      <div>
+        <label for="subText">简要描述</label>
+        <textarea id="subText" name="text" placeholder="描述事件从曝光到失控的关键节点，请脱敏处理。" required></textarea>
+      </div>
+      <button class="btn btn-primary" type="submit">提交投稿</button>
+    </form>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebSite",
+      "@id":"https://example.com/#website",
+      "url":"https://example.com/",
+      "name":"网暴刚开始是网曝",
+      "description":"聚焦网曝与网络暴力演变机制的中文专题站点，提供传播链条、识别信号与应对建议。",
+      "inLanguage":"zh-CN"
+    },
+    {
+      "@type":"Organization",
+      "@id":"https://example.com/#org",
+      "name":"澄明网络观察",
+      "url":"https://example.com/",
+      "description":"网络传播伦理观察与清朗网络空间建设内容机构",
+      "foundingDate":"2026-12-03"
+    },
+    {
+      "@type":"Article",
+      "headline":"网暴刚开始是网曝：从一次曝光到一场围猎",
+      "description":"解析网暴起点为何常表现为网曝，拆解四个传播阶段、时间线、识别信号与常见问答。",
+      "datePublished":"2026-12-03",
+      "dateModified":"2026-12-03",
+      "author":{"@id":"https://example.com/#org"},
+      "publisher":{"@id":"https://example.com/#org"},
+      "inLanguage":"zh-CN",
+      "keywords":"网暴刚开始是网曝,网曝,网络暴力,网络传播,清朗网络"
+    },
+    {
+      "@type":"FAQPage",
+      "mainEntity":[
+        {"@type":"Question","name":"网曝和网暴到底有什么区别？","acceptedAnswer":{"@type":"Answer","text":"网曝强调信息公开与传播，本身是中性动作；网暴则指以侮辱、诽谤、骚扰、威胁等方式实施的持续性侵害。"}},
+        {"@type":"Question","name":"只是转发，也算参与网暴吗？","acceptedAnswer":{"@type":"Answer","text":"转发会放大既有内容的可见度，是否承担责任需结合主观认知与客观后果判断，但“我只是转发”不能自动免责。"}},
+        {"@type":"Question","name":"被网曝后第一时间应该做什么？","acceptedAnswer":{"@type":"Answer","text":"先固定证据，再联系平台投诉，随后用附证据的声明回应核心争议；遭遇骚扰应及时报警。"}},
+        {"@type":"Question","name":"如何写一条不越界的监督性曝光？","acceptedAnswer":{"@type":"Answer","text":"保留与争议直接相关的事实、对无关隐私打码、说明证据来源与时间顺序、留出回应渠道。"}}
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var $=function(s,c){return (c||document).querySelector(s);};
+  var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s));};
+
+  /* ---- mobile nav ---- */
+  var navToggle=$('#navToggle'), mainNav=$('#mainNav');
+  if(navToggle && mainNav){
+    navToggle.addEventListener('click',function(){
+      var open=mainNav.classList.toggle('is-open');
+      navToggle.setAttribute('aria-expanded',open?'true':'false');
+      navToggle.textContent=open?'✕':'☰';
+    });
+    $$('#mainNav a').forEach(function(a){
+      a.addEventListener('click',function(){
+        if(window.innerWidth<=768 && mainNav.classList.contains('is-open')){
+          mainNav.classList.remove('is-open');
+          navToggle.setAttribute('aria-expanded','false');
+          navToggle.textContent='☰';
+        }
+      });
+    });
+  }
+
+  /* ---- toast ---- */
+  var toast=$('#toast'), toastTimer=null;
+  function showToast(msg){
+    if(!toast)return;
+    toast.textContent=msg;
+    toast.classList.add('is-show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('is-show');},2200);
+  }
+
+  /* ---- filter + search ---- */
+  var grid=$('#articleGrid'), cards=$$('#articleGrid .card'), note=$('#resultNote');
+  var activeTag='all', keyword='';
+  function applyFilter(){
+    var shown=0;
+    cards.forEach(function(card){
+      var tags=card.getAttribute('data-tag')||'';
+      var text=(card.getAttribute('data-text')||'')+' '+card.textContent;
+      var matchTag=(activeTag==='all')||tags.indexOf(activeTag)>-1;
+      var matchKey=!keyword||text.toLowerCase().indexOf(keyword.toLowerCase())>-1;
+      var ok=matchTag&&matchKey;
+      card.style.display=ok?'':'none';
+      if(ok)shown++;
+    });
+    if(note){
+      if(activeTag==='all'&&!keyword){note.textContent='';}
+      else{note.textContent='共筛选出 '+shown+' 条观察样本'+(shown===0?'，请尝试其他关键词。':'');}
+    }
+  }
+  $$('.tag-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      $$('.tag-btn').forEach(function(b){b.classList.remove('is-active');});
+      btn.classList.add('is-active');
+      activeTag=btn.getAttribute('data-tag');
+      applyFilter();
+    });
+  });
+  var searchInput=$('#sampleSearch');
+  if(searchInput){
+    searchInput.addEventListener('input',function(){
+      keyword=searchInput.value.trim();
+      applyFilter();
+    });
+  }
+  var resetBtn=$('#resetSearch');
+  if(resetBtn){
+    resetBtn.addEventListener('click',function(){
+      keyword='';activeTag='all';
+      if(searchInput)searchInput.value='';
+      $$('.tag-btn').forEach(function(b){b.classList.remove('is-active');});
+      var first=$('.tag-btn'); if(first)first.classList.add('is-active');
+      applyFilter();
+    });
+  }
+
+  /* ---- like / save / copy ---- */
+  $$('[data-like]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var base=parseInt(btn.getAttribute('data-count'),10)||0;
+      var span=btn.querySelector('span');
+      var liked=btn.classList.toggle('is-liked');
+      var now=liked?base+1:base;
+      if(span)span.textContent=now;
+      btn.setAttribute('aria-pressed',liked?'true':'false');
+      showToast(liked?'已点赞，感谢你的支持':'已取消点赞');
+    });
+  });
+  $$('[data-save]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var saved=btn.classList.toggle('is-saved');
+      btn.textContent=saved?'★ 已收藏':'☆ 收藏';
+      btn.setAttribute('aria-pressed',saved?'true':'false');
+      showToast(saved?'已加入收藏':'已取消收藏');
+    });
+  });
+  $$('[data-copy]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var url=window.location.href;
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(function(){showToast('页面链接已复制');},function(){showToast('复制失败，请手动复制地址栏链接');});
+      }else{
+        try{
+          var ta=document.createElement('textarea');
+          ta.value=url;document.body.appendChild(ta);ta.select();
+          document.execCommand('copy');document.body.removeChild(ta);
+          showToast('页面链接已复制');
+        }catch(e){showToast('复制失败，请手动复制地址栏链接');}
+      }
+    });
+  });
+
+  /* ---- share ---- */
+  $$('[data-share]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var url=window.location.href;
+      if(navigator.share){
+        navigator.share({title:document.title,url:url}).then(function(){
+          showToast('分享已发起');
+        },function(){
+          showToast('可复制地址栏链接向朋友分享');
+        });
+      }else{
+        showToast('分享提示：请复制地址栏链接发送给朋友');
+      }
+    });
+  });
+
+  /* ---- FAQ ---- */
+  $$('.faq-q').forEach(function(q){
+    q.addEventListener('click',function(){
+      var item=q.closest('.faq-item');
+      var open=item.classList.toggle('is-open');
+      q.setAttribute('aria-expanded',open?'true':'false');
+    });
+  });
+
+  /* ---- modal ---- */
+  var modal=$('#submitModal');
+  function openModal(){
+    if(!modal)return;
+    modal.classList.add('is-open');
+    var first=modal.querySelector('input,select,textarea');
+    if(first)setTimeout(function(){first.focus();},80);
+  }
+  function closeModal(){
+    if(!modal)return;
+    modal.classList.remove('is-open');
+  }
+  var openBtn=$('#openSubmit');
+  if(openBtn)openBtn.addEventListener('click',openModal);
+  var closeBtn=$('#closeSubmit');
+  if(closeBtn)closeBtn.addEventListener('click',closeModal);
+  if(modal){
+    modal.addEventListener('click',function(e){if(e.target===modal)closeModal();});
+  }
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape')closeModal();
+  });
+  var form=$('#submitForm');
+  if(form){
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      closeModal();
+      form.reset();
+      showToast('投稿已收到，感谢参与共建');
+    });
+  }
+
+  /* ---- back to top ---- */
+  var backTop=$('#backTop');
+  if(backTop){
+    window.addEventListener('scroll',function(){
+      if(window.scrollY>520){backTop.classList.add('is-show');}
+      else{backTop.classList.remove('is-show');}
+    },{passive:true});
+    backTop.addEventListener('click',function(){
+      window.scrollTo({top:0,behavior:'smooth'});
+    });
+  }
+
+})();
+</script>
+</body>
+</html>
